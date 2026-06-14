@@ -3,7 +3,6 @@ export const personalInfo = {
   fullName: "Michael Kurniawan",
   roles: ["Quality Assurance Engineer", "Full-Stack Developer", "AI-Augmented Builder"],
   email: "michael.kurniawann21@gmail.com",
-  phone: "+62 857-9487-0825",
   location: "Jakarta, Indonesia",
   linkedin: "https://linkedin.com/in/kelkurniawan",
   github: "https://github.com/kelkurniawan",
