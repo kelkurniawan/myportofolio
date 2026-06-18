@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ElementType, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ElementType, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 type Direction = "up" | "left" | "right" | "scale";
@@ -8,12 +8,14 @@ type Direction = "up" | "left" | "right" | "scale";
 interface RevealProps {
   children: ReactNode;
   className?: string;
+  style?: CSSProperties;
   as?: ElementType;
   direction?: Direction;
   delay?: number;
   once?: boolean;
-  /** Trigger a touch earlier/later. Negative rootMargin bottom = wait until more in view. */
   margin?: string;
+  onMouseEnter?: React.MouseEventHandler;
+  onMouseLeave?: React.MouseEventHandler;
 }
 
 const dirClass: Record<Direction, string> = {
@@ -26,11 +28,14 @@ const dirClass: Record<Direction, string> = {
 export function Reveal({
   children,
   className,
+  style,
   as: Tag = "div",
   direction = "up",
   delay = 0,
   once = true,
   margin = "0px 0px -80px 0px",
+  onMouseEnter,
+  onMouseLeave,
 }: RevealProps) {
   const ref = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
@@ -61,7 +66,9 @@ export function Reveal({
     <Tag
       ref={ref}
       className={cn("reveal", dirClass[direction], visible && "is-visible", className)}
-      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
+      style={{ ...(delay ? { transitionDelay: `${delay}ms` } : {}), ...style }}
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
     >
       {children}
     </Tag>
